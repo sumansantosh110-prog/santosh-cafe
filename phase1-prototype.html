@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Santoshcafe — Phase 1 Interactive UI/UX Prototype</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg-void: #0B0705;
+      --bg-espresso: #160F0B;
+      --bg-roast: #231812;
+      --bg-crema-tint: #2E2018;
+      --accent-caramel: #C88A4B;
+      --accent-gold: #D8B46E;
+      --accent-gold-hover: #E6C98C;
+      --text-cream: #F6EFE6;
+      --text-oat: #CBBBAE;
+      --text-muted: #8F7E72;
+      --border-subtle: rgba(216, 180, 110, 0.16);
+      --border-strong: rgba(216, 180, 110, 0.45);
+      --success: #5B9A74;
+      --warning: #D99B43;
+      --danger: #C95B5B;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      --radius-lg: 18px;
+      --radius-md: 12px;
+      --radius-pill: 999px;
+      --shadow-luxury: 0 24px 60px rgba(0, 0, 0, 0.55);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg-void);
+      color: var(--text-cream);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      padding-bottom: 72px;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
+
+    /* Prototype Banner */
+    .proto-banner {
+      background: #1D130D;
+      border-bottom: 1px solid var(--border-subtle);
+      color: var(--text-oat);
+      font-size: 0.8rem;
+      padding: 8px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+    .proto-badge {
+      background: rgba(216, 180, 110, 0.14);
+      border: 1px solid var(--border-strong);
+      color: var(--accent-gold);
+      padding: 2px 10px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      font-size: 0.7rem;
+    }
+    .proto-controls { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+    .toggle-btn {
+      background: var(--bg-roast);
+      color: var(--text-cream);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-pill);
+      padding: 4px 12px;
+      font-size: 0.78rem;
+      cursor: pointer;
+    }
+    .toggle-btn[aria-pressed="true"] {
+      border-color: var(--accent-gold);
+      color: var(--accent-gold);
+    }
+
+    /* Sticky Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 7, 5, 0.84);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .nav-row {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      color: var(--accent-gold);
+      text-decoration: none;
+      text-transform: uppercase;
+    }
+    .nav-links {
+      display: flex;
+      gap: 24px;
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+    .nav-links a {
+      color: var(--text-oat);
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: var(--accent-gold); }
+    .nav-actions { display: flex; gap: 10px; align-items: center; }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 44px;
+      padding: 0 20px;
+      border-radius: var(--radius-pill);
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      border: 1px solid transparent;
+      text-decoration: none;
+      transition: transform 0.18s ease, background-color 0.2s ease, border-color 0.2s ease;
+    }
+    .btn:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible {
+      outline: 2px solid var(--accent-gold);
+      outline-offset: 2px;
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--accent-gold), var(--accent-caramel));
+      color: #140C08;
+    }
+    .btn-primary:hover { background: var(--accent-gold-hover); transform: translateY(-1px); }
+    .btn-secondary {
+      background: rgba(255, 255, 255, 0.03);
+      border-color: var(--border-strong);
+      color: var(--text-cream);
+    }
+    .btn-secondary:hover { border-color: var(--accent-gold); color: var(--accent-gold); }
+    .btn:disabled { opacity: 0.45; cursor: not-allowed; transform: none; }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 72px;
+      background:
+        radial-gradient(circle at 75% 30%, rgba(200, 138, 75, 0.20) 0%, transparent 48%),
+        radial-gradient(circle at 18% 80%, rgba(216, 180, 110, 0.08) 0%, transparent 45%),
+        var(--bg-void);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 40px;
+      align-items: center;
+    }
+    .eyebrow {
+      font-size: 0.75rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent-caramel);
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+    h1, h2, h3 {
+      font-family: var(--font-display);
+      font-weight: 600;
+      margin: 0 0 14px;
+      letter-spacing: -0.015em;
+    }
+    h1 { font-size: clamp(2.6rem, 5.2vw, 4.5rem); line-height: 1.02; }
+    h2 { font-size: clamp(1.9rem, 3.6vw, 2.8rem); line-height: 1.1; }
+    h3 { font-size: 1.45rem; line-height: 1.2; }
+    .hero p { color: var(--text-oat); font-size: 1.08rem; max-width: 540px; margin: 0 0 26px; }
+    .hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; }
+
+    /* 3D Asset Slot Visualization */
+    .stage-3d {
+      position: relative;
+      min-height: 390px;
+      border-radius: var(--radius-lg);
+      border: 1px solid var(--border-strong);
+      background: radial-gradient(circle at 50% 45%, #2B1B12 0%, #120B08 70%);
+      box-shadow: var(--shadow-luxury);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      text-align: center;
+      overflow: hidden;
+    }
+    .cup-silhouette {
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      border: 2px dashed var(--accent-gold);
+      display: grid;
+      place-items: center;
+      margin-bottom: 18px;
+      background: radial-gradient(circle, rgba(216, 180, 110, 0.16), transparent 70%);
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+    .reduced-motion .cup-silhouette { animation: none; }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+    .slot-label {
+      font-size: 0.78rem;
+      color: var(--accent-gold);
+      background: rgba(11, 7, 5, 0.72);
+      border: 1px solid var(--border-subtle);
+      padding: 4px 12px;
+      border-radius: var(--radius-pill);
+      margin-bottom: 10px;
+    }
+    .stage-3d p { color: var(--text-oat); font-size: 0.9rem; max-width: 340px; margin: 0; }
+
+    /* Sections */
+    section { padding: 64px 0; border-bottom: 1px solid var(--border-subtle); }
+    .surface-espresso { background: var(--bg-espresso); }
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+    .section-sub { color: var(--text-oat); max-width: 580px; margin: 0; }
+
+    /* Menu Controls & Cards */
+    .menu-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+    .search-input {
+      background: var(--bg-roast);
+      border: 1px solid var(--border-subtle);
+      color: var(--text-cream);
+      border-radius: var(--radius-pill);
+      min-height: 44px;
+      padding: 0 18px;
+      min-width: 260px;
+      font-family: inherit;
+    }
+    .chip-row { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      min-height: 38px;
+      padding: 0 14px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-roast);
+      color: var(--text-oat);
+      cursor: pointer;
+      font-size: 0.85rem;
+      font-weight: 500;
+    }
+    .chip.active {
+      background: var(--accent-gold);
+      color: #140C08;
+      border-color: var(--accent-gold);
+      font-weight: 700;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .product-card {
+      background: var(--bg-roast);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .product-card:hover { transform: translateY(-3px); border-color: var(--border-strong); }
+    .product-thumb {
+      height: 150px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(145deg, #2E2018, #170F0B);
+      border: 1px solid var(--border-subtle);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-muted);
+      font-size: 0.82rem;
+      padding: 12px;
+      text-align: center;
+    }
+    .tag-row { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+    .tag-cat { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.12em; color: var(--accent-caramel); font-weight: 700; }
+    .tag-status { font-size: 0.72rem; padding: 2px 8px; border-radius: var(--radius-pill); }
+    .tag-status.ok { background: rgba(91, 154, 116, 0.18); color: #8FD1A8; }
+    .tag-status.out { background: rgba(201, 91, 91, 0.18); color: #F09B9B; }
+    .product-desc { color: var(--text-oat); font-size: 0.9rem; margin: 0; }
+    .product-foot { display: flex; justify-content: space-between; align-items: center; gap: 10px; margin-top: 6px; }
+    .price { font-size: 1.15rem; font-weight: 700; color: var(--accent-gold); }
+
+    /* Two-column Split Sections */
+    .split { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; align-items: start; }
+    .panel {
+      background: var(--bg-roast);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+    .step-item {
+      padding: 14px 16px;
+      border-left: 3px solid var(--accent-gold);
+      background: rgba(255, 255, 255, 0.02);
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      margin-bottom: 12px;
+    }
+    .step-item strong { color: var(--accent-gold); display: block; margin-bottom: 4px; }
+
+    /* Reservation Form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .field label { display: block; font-size: 0.82rem; color: var(--text-oat); margin-bottom: 6px; }
+    .field input, .field select {
+      width: 100%;
+      min-height: 44px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-subtle);
+      background: var(--bg-espresso);
+      color: var(--text-cream);
+      padding: 0 12px;
+      font-family: inherit;
+    }
+    .slot-grid { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+
+    /* Modal / Drawer */
+    .backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 3, 2, 0.72);
+      backdrop-filter: blur(4px);
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .backdrop.open { display: flex; }
+    .modal {
+      width: 100%;
+      max-width: 480px;
+      background: var(--bg-roast);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-luxury);
+    }
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      height: 100%;
+      width: min(420px, 100%);
+      background: var(--bg-espresso);
+      border-left: 1px solid var(--border-strong);
+      z-index: 70;
+      padding: 24px;
+      display: none;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .drawer.open { display: flex; }
+
+    /* Mobile Sticky Bottom Bar */
+    .mobile-bar {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 50;
+      background: rgba(22, 15, 11, 0.96);
+      border-top: 1px solid var(--border-strong);
+      padding: 8px 12px;
+      gap: 8px;
+    }
+
+    @media (max-width: 960px) {
+      .hero-grid, .split { grid-template-columns: 1fr; }
+      .menu-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .nav-links { display: none; }
+    }
+    @media (max-width: 640px) {
+      .menu-grid, .form-grid { grid-template-columns: 1fr; }
+      .mobile-bar { display: grid; grid-template-columns: repeat(3, 1fr); }
+      .nav-actions .hide-sm { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="proto-banner">
+    <div>
+      <span class="proto-badge">Phase 1 Prototype</span>
+      <span>Dark Luxury Design System &amp; Responsive Wireframe · All menu items, prices &amp; hours are <strong>[DEMO DATA]</strong></span>
+    </div>
+    <div class="proto-controls">
+      <button class="toggle-btn" id="toggleWebgl" aria-pressed="true">3D Mode: Slot Active</button>
+      <button class="toggle-btn" id="toggleMotion" aria-pressed="false">Reduced Motion: Off</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav-row">
+      <a href="#top" class="brand">Santoshcafe</a>
+      <ul class="nav-links">
+        <li><a href="#story">Story</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#experience">Coffee Craft</a></li>
+        <li><a href="#explore">Explore Café</a></li>
+        <li><a href="#reserve">Reserve</a></li>
+        <li><a href="#contact">Visit Us</a></li>
+      </ul>
+      <div class="nav-actions">
+        <a href="#reserve" class="btn btn-secondary hide-sm">Reserve Table</a>
+        <button class="btn btn-primary" id="openCartBtn">Cart (<span id="cartCount" class="tabular">0</span>)</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Small-Batch Roastery &amp; Café · [Location Pending Owner Input]</div>
+          <h1>Where Roasted Craft Meets Quiet Luxury.</h1>
+          <p>A dark-luxury café experience crafted around slow-extracted espresso, warm artisan bakes, and an unhurried lounge atmosphere.</p>
+          <div class="hero-ctas">
+            <a href="#menu" class="btn btn-primary">Order Now</a>
+            <a href="#menu" class="btn btn-secondary">Explore Menu</a>
+            <a href="#reserve" class="btn btn-secondary">Book a Table</a>
+          </div>
+        </div>
+
+        <div class="stage-3d" id="hero3dStage">
+          <div class="cup-silhouette">
+            <span style="color: var(--accent-gold); font-weight: 700; font-size: 0.85rem;">3D HERO SLOT</span>
+          </div>
+          <span class="slot-label" id="heroSlotStatus">Awaiting hero-cup.glb · Interactive Pointer + Steam</span>
+          <p id="heroFallbackDesc">When WebGL is unavailable or reduced motion is active, this slot seamlessly displays a high-resolution studio cup photograph.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="story" class="surface-espresso">
+      <div class="container split">
+        <div class="stage-3d" style="min-height: 300px;">
+          <span class="slot-label">REAL CAFÉ PHOTOGRAPHY SLOT</span>
+          <p>Reserved for owner-supplied interior photography, roasting bar portraits, and ingredient close-ups.</p>
+        </div>
+        <div>
+          <div class="eyebrow">Brand Story</div>
+          <h2>Roasted Daily. Poured Without Rush.</h2>
+          <p style="color: var(--text-oat);">Santoshcafe bridges physical hospitality and digital warmth—highlighting ethical bean sourcing, precision extraction temperatures, and fresh pastry lamination.</p>
+          <div class="step-item">
+            <strong>Single-Origin Selection [DEMO]</strong>
+            <span style="color: var(--text-oat); font-size: 0.92rem;">Medium-dark Chikmagalur estate lots roasted for chocolate and toasted hazelnut clarity.</span>
+          </div>
+          <div class="step-item">
+            <strong>Artisanal Kitchen [DEMO]</strong>
+            <span style="color: var(--text-oat); font-size: 0.92rem;">House-made caramel reductions, cold-steeped infusions, and flaky viennoiserie.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="menu">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Database-Driven Catalogue [Demo Data]</div>
+            <h2>The Signature Menu</h2>
+          </div>
+          <p class="section-sub">All prices are displayed in INR (₹). Server-side validation enforces availability and option pricing in Phase 4.</p>
+        </div>
+
+        <div class="menu-toolbar">
+          <div class="chip-row" id="categoryChips"></div>
+          <input type="search" class="search-input" id="menuSearch" placeholder="Search coffee, tea, desserts..." aria-label="Search menu items" />
+        </div>
+
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <section id="experience" class="surface-espresso">
+      <div class="container split">
+        <div>
+          <div class="eyebrow">3D Coffee Experience · GSAP Scroll Story</div>
+          <h2>From Bean to Crema.</h2>
+          <div class="step-item">
+            <strong>01 · Precision Grind</strong>
+            <span style="color: var(--text-oat); font-size: 0.9rem;">Scroll transitions focus onto the portafilter and freshly ground aroma.</span>
+          </div>
+          <div class="step-item">
+            <strong>02 · 9-Bar Extraction</strong>
+            <span style="color: var(--text-oat); font-size: 0.9rem;">Triggers the espresso pour animation clip on the supplied machine model.</span>
+          </div>
+          <div class="step-item">
+            <strong>03 · Signature Finish</strong>
+            <span style="color: var(--text-oat); font-size: 0.9rem;">Smooth camera pan with reduced-motion fallback for accessible browsing.</span>
+          </div>
+        </div>
+        <div class="stage-3d" style="min-height: 320px;">
+          <span class="slot-label">3D SLOT · espresso-machine.glb</span>
+          <p>Scroll-driven Three.js / R3F scene with GSAP ScrollTrigger camera choreography.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="explore">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">Interactive Interior Viewer</div>
+            <h2>Explore Santoshcafe</h2>
+          </div>
+          <div class="chip-row">
+            <button class="chip active">Espresso Bar</button>
+            <button class="chip">Window Lounge</button>
+            <button class="chip">Reset Camera</button>
+          </div>
+        </div>
+        <div class="stage-3d" style="min-height: 340px;">
+          <span class="slot-label">3D SLOT · cafe-interior.glb (Lazy-Loaded)</span>
+          <p>OrbitControls with bounded zoom/pan, loading progress bar, and instant 2D photo gallery fallback.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="reserve" class="surface-espresso">
+      <div class="container split">
+        <div>
+          <div class="eyebrow">Table Reservations</div>
+          <h2>Reserve Your Table</h2>
+          <p style="color: var(--text-oat);">Concurrency-safe seating checks prevent double-booking during peak evening hours.</p>
+          <div class="panel">
+            <div class="form-grid">
+              <div class="field">
+                <label for="resDate">Date</label>
+                <input type="date" id="resDate" />
+              </div>
+              <div class="field">
+                <label for="resGuests">Guests</label>
+                <select id="resGuests">
+                  <option value="2">2 Guests</option>
+                  <option value="4">4 Guests</option>
+                  <option value="6">6 Guests</option>
+                </select>
+              </div>
+            </div>
+            <div style="margin-top: 14px;">
+              <span style="font-size: 0.82rem; color: var(--text-oat);">Available Time Slots [DEMO]</span>
+              <div class="slot-grid" id="slotGrid">
+                <button type="button" class="chip active">17:30</button>
+                <button type="button" class="chip">19:00</button>
+                <button type="button" class="chip">20:30</button>
+              </div>
+            </div>
+            <button type="button" class="btn btn-primary" style="margin-top: 18px; width: 100%;" id="reserveDemoBtn">Preview Reservation Request</button>
+            <p id="reserveMsg" style="font-size: 0.85rem; color: var(--accent-gold); margin: 10px 0 0;"></p>
+          </div>
+        </div>
+
+        <div id="contact" class="panel">
+          <div class="eyebrow">Contact &amp; Location</div>
+          <h3>Visit Santoshcafe</h3>
+          <p style="color: var(--text-oat); font-size: 0.94rem;">
+            <strong>Address:</strong> [Pending Owner Address]<br />
+            <strong>Hours [DEMO]:</strong> Mon–Sun, 08:00 AM – 11:00 PM<br />
+            <strong>Phone:</strong> [Pending Owner Phone]<br />
+            <strong>Email:</strong> [Pending Owner Email]
+          </p>
+          <div class="product-thumb" style="height: 150px;">Google Maps Embed + Directions CTA Slot</div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Mobile Bottom Sticky Bar -->
+  <div class="mobile-bar">
+    <a href="#menu" class="btn btn-secondary" style="padding: 0 8px; font-size: 0.82rem;">Menu</a>
+    <a href="#reserve" class="btn btn-secondary" style="padding: 0 8px; font-size: 0.82rem;">Reserve</a>
+    <button class="btn btn-primary" id="mobileCartBtn" style="padding: 0 8px; font-size: 0.82rem;">Cart (<span id="mobileCartCount">0</span>)</button>
+  </div>
+
+  <!-- Product Customizer Modal -->
+  <div class="backdrop" id="customizerBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <h3 id="modalTitle" style="margin:0;">Product</h3>
+        <button class="toggle-btn" id="closeModalBtn" aria-label="Close modal">✕</button>
+      </div>
+      <p id="modalDesc" style="color: var(--text-oat); font-size: 0.9rem; margin: 8px 0 16px;"></p>
+      <div class="field" style="margin-bottom: 12px;">
+        <label for="sizeSelect">Size Option</label>
+        <select id="sizeSelect">
+          <option value="0">Regular (Included)</option>
+          <option value="50">Large (+₹50)</option>
+        </select>
+      </div>
+      <div class="field" style="margin-bottom: 18px;">
+        <label for="milkSelect">Milk / Finish Add-on</label>
+        <select id="milkSelect">
+          <option value="0">Standard (Included)</option>
+          <option value="60">Oat Milk (+₹60)</option>
+        </select>
+      </div>
+      <button class="btn btn-primary" id="confirmAddBtn" style="width: 100%;">Add to Cart</button>
+    </div>
+  </div>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="cartDrawer" aria-label="Shopping cart">
+    <div>
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:16px;">
+        <h3 style="margin:0;">Your Order [Demo]</h3>
+        <button class="toggle-btn" id="closeCartBtn">Close</button>
+      </div>
+      <div id="cartItems" style="display:flex; flex-direction:column; gap:10px; max-height: 55vh; overflow:auto;"></div>
+    </div>
+    <div style="border-top: 1px solid var(--border-subtle); padding-top: 16px;">
+      <div style="display:flex; justify-content:space-between; margin-bottom: 12px;">
+        <span>Estimated Total</span>
+        <strong class="tabular" id="cartTotal" style="color: var(--accent-gold);">₹0</strong>
+      </div>
+      <button class="btn btn-primary" style="width:100%;" disabled title="Checkout activates in Phase 4 with Razorpay &amp; Supabase">Checkout (Phase 4)</button>
+    </div>
+  </aside>
+
+  <script>
+    const DEMO_MENU = [
+      { id: 1, category: 'Signature specials', name: 'Caramel Gold Latte [DEMO]', desc: 'Double estate espresso, house salted caramel, velvety microfoam.', price: 280, available: true },
+      { id: 2, category: 'Coffee', name: 'Single-Origin Pour Over [DEMO]', desc: 'Hand-poured V60 highlighting notes of dark cacao and bergamot.', price: 240, available: true },
+      { id: 3, category: 'Cold beverages', name: 'Smoked Vanilla Cold Brew [DEMO]', desc: '18-hour slow steep over crystal ice with Madagascar vanilla cream.', price: 260, available: true },
+      { id: 4, category: 'Tea', name: 'Ceremonial Uji Matcha [DEMO]', desc: 'Stone-ground green tea whisked to order with warm oat or dairy milk.', price: 290, available: true },
+      { id: 5, category: 'Desserts', name: 'Dark Espresso Tiramisu [DEMO]', desc: 'Mascarpone cream layered with espresso-soaked savoiardi.', price: 320, available: true },
+      { id: 6, category: 'Snacks', name: 'Classic Butter Croissant [DEMO]', desc: '27-layer laminated pastry baked golden every morning.', price: 190, available: false }
+    ];
+
+    const categories = ['All', 'Coffee', 'Cold beverages', 'Tea', 'Snacks', 'Desserts', 'Signature specials'];
+    let activeCategory = 'All';
+    let searchQuery = '';
+    let selectedProduct = null;
+    const cart = [];
+
+    const chipsEl = document.getElementById('categoryChips');
+    const gridEl = document.getElementById('menuGrid');
+
+    function renderChips() {
+      chipsEl.innerHTML = '';
+      categories.forEach(cat => {
+        const btn = document.createElement('button');
+        btn.className = 'chip' + (cat === activeCategory ? ' active' : '');
+        btn.textContent = cat;
+        btn.onclick = () => { activeCategory = cat; renderChips(); renderMenu(); };
+        chipsEl.appendChild(btn);
+      });
+    }
+
+    function renderMenu() {
+      const items = DEMO_MENU.filter(item =>
+        (activeCategory === 'All' || item.category === activeCategory) &&
+        (item.name.toLowerCase().includes(searchQuery) || item.desc.toLowerCase().includes(searchQuery))
+      );
+      gridEl.innerHTML = items.map(item => `
+        <article class="product-card">
+          <div>
+            <div class="product-thumb">Product Photo / Optional 3D Slot</div>
+            <div class="tag-row" style="margin-top:12px;">
+              <span class="tag-cat">${item.category}</span>
+              <span class="tag-status ${item.available ? 'ok' : 'out'}">${item.available ? 'Available' : 'Sold Out'}</span>
+            </div>
+            <h3 style="margin-top:8px;">${item.name}</h3>
+            <p class="product-desc">${item.desc}</p>
+          </div>
+          <div class="product-foot">
+            <span class="price tabular">₹${item.price}</span>
+            <button class="btn btn-secondary" ${item.available ? '' : 'disabled'} onclick="openCustomizer(${item.id})">
+              ${item.available ? 'Customize' : 'Unavailable'}
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    window.openCustomizer = (id) => {
+      selectedProduct = DEMO_MENU.find(p => p.id === id);
+      if (!selectedProduct) return;
+      document.getElementById('modalTitle').textContent = selectedProduct.name;
+      document.getElementById('modalDesc').textContent = selectedProduct.desc;
+      document.getElementById('customizerBackdrop').classList.add('open');
+    };
+
+    function renderCart() {
+      const count = cart.length;
+      document.getElementById('cartCount').textContent = count;
+      document.getElementById('mobileCartCount').textContent = count;
+      const total = cart.reduce((sum, item) => sum + item.total, 0);
+      document.getElementById('cartTotal').textContent = '₹' + total;
+      document.getElementById('cartItems').innerHTML = count === 0
+        ? '<p style="color:var(--text-muted);">Your cart is empty.</p>'
+        : cart.map((item, idx) => `
+          <div style="display:flex; justify-content:space-between; align-items:center; background:var(--bg-roast); padding:10px 12px; border-radius:10px;">
+            <div>
+              <div style="font-weight:600; font-size:0.9rem;">${item.name}</div>
+              <div style="color:var(--text-oat); font-size:0.8rem;" class="tabular">₹${item.total}</div>
+            </div>
+            <button class="toggle-btn" onclick="removeCartItem(${idx})">Remove</button>
+          </div>
+        `).join('');
+    }
+
+    window.removeCartItem = (idx) => { cart.splice(idx, 1); renderCart(); };
+
+    document.getElementById('confirmAddBtn').onclick = () => {
+      if (!selectedProduct) return;
+      const sizeDelta = Number(document.getElementById('sizeSelect').value);
+      const milkDelta = Number(document.getElementById('milkSelect').value);
+      cart.push({ name: selectedProduct.name, total: selectedProduct.price + sizeDelta + milkDelta });
+      document.getElementById('customizerBackdrop').classList.remove('open');
+      renderCart();
+      document.getElementById('cartDrawer').classList.add('open');
+    };
+
+    document.getElementById('closeModalBtn').onclick = () => document.getElementById('customizerBackdrop').classList.remove('open');
+    document.getElementById('openCartBtn').onclick = () => document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('mobileCartBtn').onclick = () => document.getElementById('cartDrawer').classList.add('open');
+    document.getElementById('closeCartBtn').onclick = () => document.getElementById('cartDrawer').classList.remove('open');
+    document.getElementById('menuSearch').oninput = (e) => { searchQuery = e.target.value.toLowerCase(); renderMenu(); };
+
+    // Simulate WebGL fallback & reduced motion
+    const toggleWebgl = document.getElementById('toggleWebgl');
+    toggleWebgl.onclick = () => {
+      const active = toggleWebgl.getAttribute('aria-pressed') === 'true';
+      toggleWebgl.setAttribute('aria-pressed', String(!active));
+      toggleWebgl.textContent = !active ? '3D Mode: Slot Active' : '3D Mode: 2D Fallback';
+      document.getElementById('heroSlotStatus').textContent = !active
+        ? 'Awaiting hero-cup.glb · Interactive Pointer + Steam'
+        : '2D Fallback Active · Static Studio Poster Loaded';
+    };
+
+    const toggleMotion = document.getElementById('toggleMotion');
+    toggleMotion.onclick = () => {
+      const reduced = toggleMotion.getAttribute('aria-pressed') === 'true';
+      toggleMotion.setAttribute('aria-pressed', String(!reduced));
+      toggleMotion.textContent = !reduced ? 'Reduced Motion: On' : 'Reduced Motion: Off';
+      document.body.classList.toggle('reduced-motion', !reduced);
+    };
+
+    // Slot selection & demo reservation feedback
+    document.querySelectorAll('#slotGrid .chip').forEach(btn => {
+      btn.onclick = () => {
+        document.querySelectorAll('#slotGrid .chip').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+      };
+    });
+    document.getElementById('reserveDemoBtn').onclick = () => {
+      const guests = document.getElementById('resGuests').value;
+      const slot = document.querySelector('#slotGrid .chip.active')?.textContent || '17:30';
+      document.getElementById('reserveMsg').textContent = `UI Preview: ${guests} guests at ${slot}. Real capacity check connects in Phase 4.`;
+    };
+
+    renderChips();
+    renderMenu();
+    renderCart();
+  </script>
+</body>
+</html>

@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="End-to-end product, design, development, testing and deployment blueprint for the Santoshcafe 3D commercial website.">
+  <title>Santoshcafe — 3D Website Implementation Blueprint</title>
+  <style>
+    :root {
+      --ink:#241914; --muted:#76665c; --paper:#fbf7f1; --panel:#fffdf9;
+      --coffee:#4b2e22; --caramel:#b77a4b; --line:#e8ddd2; --green:#496b55;
+      --soft:#f2e8dd; --shadow:0 12px 35px rgba(55,35,24,.08);
+    }
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+    a{color:var(--coffee)}
+    .hero{background:radial-gradient(circle at 80% 15%,#81583e 0,transparent 32%),linear-gradient(135deg,#20140f,#4b2e22 68%,#754a30);color:#fff;padding:76px max(24px,calc((100vw - 1120px)/2)) 64px}
+    .eyebrow{text-transform:uppercase;letter-spacing:.18em;font-size:.75rem;color:#e7c6a8;font-weight:700}
+    h1{font-size:clamp(2.5rem,6vw,4.8rem);line-height:1.03;max-width:850px;margin:18px 0}
+    .hero p{max-width:760px;color:#f0e3d8;font-size:1.1rem}
+    .hero-meta{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+    .pill{border:1px solid #ffffff50;border-radius:999px;padding:6px 12px;font-size:.82rem;color:#fff}
+    .layout{max-width:1120px;margin:0 auto;padding:32px 22px 80px;display:grid;grid-template-columns:245px minmax(0,1fr);gap:34px}
+    nav{position:sticky;top:18px;align-self:start;background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:var(--shadow)}
+    nav strong{display:block;margin-bottom:10px}
+    nav a{display:block;text-decoration:none;color:var(--muted);font-size:.9rem;padding:5px 0}
+    nav a:hover{color:var(--caramel)}
+    main{min-width:0}
+    section{scroll-margin-top:24px;margin-bottom:26px;background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:clamp(20px,3vw,32px);box-shadow:var(--shadow)}
+    h2{font-size:1.65rem;line-height:1.2;margin:0 0 14px;color:var(--coffee)}
+    h3{font-size:1.08rem;margin:22px 0 8px;color:var(--coffee)}
+    p{margin:8px 0 14px}
+    .muted{color:var(--muted)}
+    .callout{background:var(--soft);border-left:4px solid var(--caramel);padding:14px 16px;border-radius:8px;margin:16px 0}
+    .success{border-left-color:var(--green)}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .card{border:1px solid var(--line);border-radius:13px;padding:16px;background:#fff}
+    .card h3{margin:0 0 7px}
+    ul,ol{padding-left:22px}
+    li{margin:5px 0}
+    code,pre{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    code{background:#f2ece6;padding:2px 5px;border-radius:5px;font-size:.9em}
+    pre{overflow:auto;background:#241914;color:#f8eee5;padding:18px;border-radius:12px;line-height:1.5;font-size:.86rem}
+    table{width:100%;border-collapse:collapse;margin:12px 0;font-size:.94rem}
+    th,td{text-align:left;padding:10px 11px;border-bottom:1px solid var(--line);vertical-align:top}
+    th{background:#f5eee7;color:var(--coffee)}
+    .phase{border:1px solid var(--line);border-radius:14px;margin:14px 0;overflow:hidden}
+    .phase-head{background:#f5eee7;padding:13px 16px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-weight:700;color:var(--coffee)}
+    .phase-body{padding:14px 18px}
+    .tag{font-size:.75rem;background:#eee2d6;border-radius:999px;padding:3px 8px;color:#68452f;white-space:nowrap}
+    .flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:16px 0}
+    .flow span{background:#f2e8dd;border:1px solid var(--line);padding:9px 12px;border-radius:9px;font-size:.9rem}
+    .arrow{color:var(--caramel);font-weight:800}
+    .checklist li{list-style:"□  ";padding-left:4px}
+    footer{text-align:center;color:var(--muted);padding:0 20px 40px;font-size:.85rem}
+    @media(max-width:820px){.layout{grid-template-columns:1fr}nav{position:static}.grid{grid-template-columns:1fr}.hero{padding-top:54px}}
+    @media print{body{background:#fff}.hero{padding:35px;color:#fff}nav{display:none}.layout{display:block;padding:20px}section{box-shadow:none;break-inside:avoid}a{color:inherit;text-decoration:none}}
+  </style>
+</head>
+<body>
+<header class="hero">
+  <div class="eyebrow">Product blueprint · Design · Engineering · Delivery</div>
+  <h1>Santoshcafe<br>3D Commercial Website</h1>
+  <p>A practical, IDE-ready implementation blueprint for turning the café’s physical atmosphere into an immersive digital experience—with real ordering, reservations, payments and owner operations behind the visuals.</p>
+  <div class="hero-meta">
+    <span class="pill">Creative direction: Dark luxury</span>
+    <span class="pill">3D + scroll + pointer interactions</span>
+    <span class="pill">Responsive: desktop and mobile</span>
+    <span class="pill">Planning baseline: 8–12 weeks</span>
+  </div>
+</header>
+
+<div class="layout">
+  <nav aria-label="Document contents">
+    <strong>Contents</strong>
+    <a href="#vision">1. Product vision</a>
+    <a href="#scope">2. Scope and features</a>
+    <a href="#journeys">3. User journeys</a>
+    <a href="#architecture">4. Architecture</a>
+    <a href="#assets">5. Your downloaded 3D assets</a>
+    <a href="#design">6. Experience and design rules</a>
+    <a href="#phases">7. Phase-wise plan</a>
+    <a href="#data">8. Data model</a>
+    <a href="#logic">9. Business logic</a>
+    <a href="#testing">10. Testing and QA</a>
+    <a href="#security">11. Security and reliability</a>
+    <a href="#deploy">12. Deployment</a>
+    <a href="#acceptance">13. Launch checklist</a>
+    <a href="#ide">14. IDE execution prompt</a>
+  </nav>
+
+  <main>
+    <section id="vision">
+      <h2>1. Product vision and success criteria</h2>
+      <p><strong>Goal:</strong> build a premium café website that feels connected to the real Santoshcafe location, menu, branding and ambience, while making it easy for customers to order or reserve and easy for the owner to run daily operations.</p>
+      <div class="callout"><strong>Core principle:</strong> 3D should increase desire, product understanding and brand recall—not obstruct ordering. Every decorative interaction must have a lightweight fallback and must never block the menu, cart, checkout or reservation flow.</div>
+      <div class="grid">
+        <div class="card"><h3>Customer outcome</h3><p>Discover the café, explore the menu, place an order, pay, reserve a table and track order status.</p></div>
+        <div class="card"><h3>Owner outcome</h3><p>Manage products, availability, orders, reservations, delivery settings, offers and sales reports from a protected dashboard.</p></div>
+        <div class="card"><h3>Brand outcome</h3><p>Translate real-world colours, materials, lighting, photography and interior details into a coherent digital identity.</p></div>
+        <div class="card"><h3>Technical outcome</h3><p>Fast, secure, accessible, maintainable and mobile-friendly application with observable business events.</p></div>
+      </div>
+      <h3>Measures to track after launch</h3>
+      <ul>
+        <li>Menu-to-cart conversion and checkout completion rate.</li>
+        <li>Successful paid orders, failed payments and refund/void rates.</li>
+        <li>Reservation requests, confirmed reservations and no-show rate.</li>
+        <li>Page load performance, 3D load failures and mobile interaction performance.</li>
+        <li>Owner task completion time for updating menu availability and processing orders.</li>
+      </ul>
+    </section>
+
+    <section id="scope">
+      <h2>2. Scope and feature priorities</h2>
+      <p>Deliver a reliable commercial core first, then layer in the richest 3D scenes. This reduces risk and makes the site sellable even if a complex 3D scene needs more refinement.</p>
+      <table>
+        <thead><tr><th>Area</th><th>Release scope</th><th>Priority</th></tr></thead>
+        <tbody>
+          <tr><td>Brand website</td><td>Home, story/about, menu, contact, location, opening hours and FAQs.</td><td><span class="tag">MVP</span></td></tr>
+          <tr><td>Menu and catalogue</td><td>Categories, product details, add-ons, variants, prices, dietary/allergen notes and availability.</td><td><span class="tag">MVP</span></td></tr>
+          <tr><td>Ordering</td><td>Cart, customer details, pickup/delivery choice, order confirmation and status.</td><td><span class="tag">MVP</span></td></tr>
+          <tr><td>Payments</td><td>Payment gateway integration, server-side verification, webhook handling and reconciliation.</td><td><span class="tag">MVP</span></td></tr>
+          <tr><td>Reservations</td><td>Date/time, guest count, contact details, capacity rules and owner confirmation.</td><td><span class="tag">MVP</span></td></tr>
+          <tr><td>Owner dashboard</td><td>Secure login, order queue, menu CRUD, reservation queue and basic sales summary.</td><td><span class="tag">MVP</span></td></tr>
+          <tr><td>Delivery management</td><td>Delivery zones, fees, minimum order, service hours and status updates. External courier integration only if required.</td><td><span class="tag">Phase 2</span></td></tr>
+          <tr><td>Growth features</td><td>Coupons, loyalty points, customer accounts, reviews, email/SMS/WhatsApp notifications.</td><td><span class="tag">Phase 2</span></td></tr>
+          <tr><td>Advanced operations</td><td>Inventory deductions, ingredient recipes, staff roles, advanced analytics and POS sync.</td><td><span class="tag">Phase 3</span></td></tr>
+        </tbody>
+      </table>
+      <p class="muted">Confirm whether the café offers pickup, in-house delivery, third-party delivery, dine-in ordering or all of these. Do not promise live courier tracking unless a courier provider is actually integrated.</p>
+    </section>
+
+    <section id="journeys">
+      <h2>3. Customer and owner flows</h2>
+      <h3>Customer ordering flow</h3>
+      <div class="flow"><span>Landing page</span><b class="arrow">→</b><span>Explore menu</span><b class="arrow">→</b><span>Choose item/options</span><b class="arrow">→</b><span>Cart</span><b class="arrow">→</b><span>Pickup/delivery</span><b class="arrow">→</b><span>Checkout</span><b class="arrow">→</b><span>Payment</span><b class="arrow">→</b><span>Confirmation</span></div>
+      <ol>
+        <li>Customer lands on the cinematic homepage; a visible “View menu” and “Order now” action is available immediately.</li>
+        <li>Menu is loaded from the database. Each item shows price, image, description and availability.</li>
+        <li>Customer selects size, milk, extras or other configured modifiers. The server validates selected options and current price.</li>
+        <li>Cart displays item subtotal, taxes, packaging charges, delivery fee, discounts and final total as applicable.</li>
+        <li>Checkout collects only required customer details and validates delivery eligibility or pickup slot.</li>
+        <li>Server creates a pending order and payment attempt. The payment provider handles payment securely.</li>
+        <li>Server verifies the payment response/webhook before marking an order paid. The customer sees a confirmed order reference only after server confirmation.</li>
+        <li>Owner dashboard receives the order and staff update its operational status.</li>
+      </ol>
+      <h3>Reservation flow</h3>
+      <div class="flow"><span>Reserve a table</span><b class="arrow">→</b><span>Select date/time</span><b class="arrow">→</b><span>Guest count</span><b class="arrow">→</b><span>Contact details</span><b class="arrow">→</b><span>Availability check</span><b class="arrow">→</b><span>Request/confirmation</span></div>
+      <p>Use a server-side capacity check and prevent overlapping bookings from exceeding the configured seating capacity. Decide whether reservations are instantly confirmed or require owner approval. Send a clear pending/confirmed status to the customer.</p>
+      <h3>Owner operations flow</h3>
+      <div class="flow"><span>Admin sign-in</span><b class="arrow">→</b><span>Dashboard</span><b class="arrow">→</b><span>Orders / bookings</span><b class="arrow">→</b><span>Accept or update</span><b class="arrow">→</b><span>Customer notification</span></div>
+    </section>
+
+    <section id="architecture">
+      <h2>4. Recommended technical architecture</h2>
+      <p>Recommended baseline for a custom, production-oriented build. Keep the stack consistent and avoid introducing microservices for a single café unless real scale or integration requirements justify them.</p>
+      <table>
+        <thead><tr><th>Layer</th><th>Recommendation</th><th>Responsibility</th></tr></thead>
+        <tbody>
+          <tr><td>Web application</td><td>Next.js + TypeScript</td><td>Public pages, server routes, admin interface and SEO.</td></tr>
+          <tr><td>UI styling</td><td>Tailwind CSS or CSS modules</td><td>Responsive design system and components.</td></tr>
+          <tr><td>3D</td><td>Three.js + React Three Fiber</td><td>GLB/GLTF models, lighting, camera, animation and pointer interactions.</td></tr>
+          <tr><td>Animation</td><td>GSAP for scroll timelines; CSS/Framer Motion for UI</td><td>Scroll storytelling and interface transitions. Avoid competing animation systems on the same element.</td></tr>
+          <tr><td>Backend/database</td><td>Supabase (PostgreSQL) or managed PostgreSQL + API</td><td>Products, orders, bookings, customers and operational data.</td></tr>
+          <tr><td>Authentication</td><td>Supabase Auth or equivalent</td><td>Customer accounts if required and protected admin sessions.</td></tr>
+          <tr><td>Payments</td><td>Razorpay for an India-based business, subject to merchant onboarding</td><td>Payment checkout, server verification, webhooks and refunds.</td></tr>
+          <tr><td>Media storage</td><td>Supabase Storage or object storage/CDN</td><td>Product images, optimized 3D assets and brand media.</td></tr>
+          <tr><td>Hosting</td><td>Vercel or equivalent; managed database</td><td>Preview, staging and production deployment.</td></tr>
+          <tr><td>Monitoring</td><td>Error tracking + uptime + analytics</td><td>Frontend/backend errors, performance and conversion events.</td></tr>
+        </tbody>
+      </table>
+      <h3>High-level system map</h3>
+      <pre>
+Customer browser
+  ├── Public website (Next.js)
+  │     ├── 3D scene (Three.js / React Three Fiber)
+  │     ├── Menu, cart, checkout and reservation UI
+  │     └── Accessible 2D fallback / reduced-motion mode
+  │
+  └── Secure server routes / backend
+        ├── PostgreSQL database
+        ├── Authentication and role checks
+        ├── Payment provider API + signed webhooks
+        ├── Email/SMS/WhatsApp notification provider (optional)
+        └── Admin dashboard APIs
+
+Owner/staff browser
+  └── Protected admin dashboard → same backend and database
+      </pre>
+      <div class="callout"><strong>Important:</strong> prices, discounts, delivery charges, reservation capacity, order status and payment status must be validated on the server. Never trust totals or privileged actions sent only by the browser.</div>
+    </section>
+
+    <section id="assets">
+      <h2>5. Integrating your downloaded 3D elements</h2>
+      <p>Before development, inventory the files you already downloaded. Do not assume every model is web-ready. The best common delivery format for web product and environment models is usually <code>.glb</code> (or <code>.gltf</code> with its dependencies).</p>
+      <h3>Asset intake checklist</h3>
+      <ul class="checklist">
+        <li>List every model filename, format, dimensions, polygon/triangle count and file size.</li>
+        <li>Identify whether textures are embedded or supplied separately.</li>
+        <li>Confirm model licensing permits commercial website use.</li>
+        <li>Open each asset in Blender or a GLTF viewer and inspect scale, orientation, materials and animations.</li>
+        <li>Rename files consistently: <code>hero-cup.glb</code>, <code>espresso-machine.glb</code>, <code>cafe-interior.glb</code>.</li>
+        <li>Keep original downloads in <code>assets-source/</code>; put optimized web versions in <code>public/models/</code>.</li>
+        <li>Compress textures, remove hidden geometry and reduce unnecessary polygons.</li>
+        <li>Test every model on a mid-range mobile device, not only a powerful development laptop.</li>
+      </ul>
+      <h3>Suggested project asset structure</h3>
+      <pre>
+public/
+  models/
+    hero-cup.glb
+    espresso-machine.glb
+    cafe-interior.glb
+    menu/
+      cappuccino.glb
+      croissant.glb
+  textures/
+  images/
+    menu/
+    cafe/
+  fonts/
+src/
+  app/
+  components/
+    3d/
+      HeroCoffeeScene.tsx
+      CoffeeMachineScene.tsx
+      CafeInteriorViewer.tsx
+    commerce/
+      ProductCard.tsx
+      CartDrawer.tsx
+      CheckoutForm.tsx
+    layout/
+  features/
+    menu/
+    orders/
+    reservations/
+    admin/
+  lib/
+    database/
+    payments/
+    validation/
+  styles/
+      </pre>
+      <h3>3D implementation rules</h3>
+      <ul>
+        <li>Load large 3D models only when their section is near the viewport; use lazy loading and suspense/loading states.</li>
+        <li>Use compressed geometry (such as Meshopt or Draco where supported) and KTX2/Basis compressed textures where the pipeline supports them.</li>
+        <li>Use baked lighting or environment maps where possible instead of many expensive real-time lights and shadows.</li>
+        <li>Reuse materials and geometry; dispose of unused GPU resources when scenes unmount.</li>
+        <li>Set a sensible pixel ratio cap and reduce effects/quality on mobile or lower-powered devices.</li>
+        <li>Provide static poster images or simplified scenes if WebGL is unavailable or the model fails to load.</li>
+        <li>Respect <code>prefers-reduced-motion</code>; pause or simplify continuous animation when the user prefers reduced motion.</li>
+        <li>Do not put essential menu, price, allergen, cart or checkout information only inside a 3D canvas.</li>
+      </ul>
+      <div class="callout success"><strong>Asset-specific next step:</strong> create an asset manifest with filename, purpose, format, file size, animation names, texture dependencies and optimization status. Once the actual files are known, map each model to a page section and decide whether it needs interaction, scroll animation or static display.</div>
+    </section>
+
+    <section id="design">
+      <h2>6. Experience design and page structure</h2>
+      <h3>Visual direction: dark luxury</h3>
+      <ul>
+        <li>Palette: espresso/near-black backgrounds, warm cream text, caramel or muted brass accents.</li>
+        <li>Materials: dark wood, ceramic, brushed metal, warm glass and soft amber lighting.</li>
+        <li>Typography: expressive display face for headings paired with a highly readable sans-serif for body and commerce UI.</li>
+        <li>Photography: real café interior and real menu products should take precedence over generic stock images.</li>
+      </ul>
+      <h3>Suggested page map</h3>
+      <table>
+        <thead><tr><th>Page/section</th><th>Content and interaction</th><th>3D treatment</th></tr></thead>
+        <tbody>
+          <tr><td>Home hero</td><td>Brand promise, location cue, Order Now and Explore Menu.</td><td>Hero coffee cup, steam and subtle pointer response.</td></tr>
+          <tr><td>Our story</td><td>Real café story, people, ingredients and interior.</td><td>Scroll-led coffee bean to cup transition, if performance permits.</td></tr>
+          <tr><td>Menu</td><td>Categories, search/filter, price, options and availability.</td><td>Small product models only where they add value.</td></tr>
+          <tr><td>Signature products</td><td>Featured drinks/food and clear purchase actions.</td><td>Rotating product model or short product animation.</td></tr>
+          <tr><td>Visit us</td><td>Address, hours, map, contact and directions.</td><td>Optional miniature interior viewer; never a substitute for practical details.</td></tr>
+          <tr><td>Cart/checkout</td><td>Clear totals, fulfilment, contact, payment and confirmation.</td><td>Keep mostly 2D for speed and trust.</td></tr>
+          <tr><td>Reservations</td><td>Booking form, availability and confirmation status.</td><td>Keep form simple; optional subtle decorative scene.</td></tr>
+          <tr><td>Admin</td><td>Operations and reporting.</td><td>No 3D; prioritize clarity and speed.</td></tr>
+        </tbody>
+      </table>
+      <p><strong>Responsive behavior:</strong> desktop can show richer scenes and pointer interactions; mobile should use simplified models, lower render resolution, shorter animations and clear tap targets. Never make a hover interaction essential on touch screens.</p>
+    </section>
+
+    <section id="phases">
+      <h2>7. Phase-wise development plan</h2>
+      <p>Indicative plan for one small experienced team. The schedule depends on asset readiness, content, owner decisions, payment onboarding and delivery/reservation complexity. A solo developer may need more time.</p>
+      <div class="phase">
+        <div class="phase-head"><span>Phase 0 — Discovery and requirements</span><span class="tag">Week 1</span></div>
+        <div class="phase-body"><strong>Work:</strong> owner interview, business rules, customer journeys, competitor review, brand references, asset inventory and MVP scope.<br><strong>Deliverables:</strong> approved feature list, sitemap, order/reservation rules, content checklist, technical decisions and acceptance criteria.<br><strong>Exit gate:</strong> owner signs off the MVP and confirms how orders, pickup/delivery, payments and bookings should work.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-head"><span>Phase 1 — UX, visual system and prototype</span><span class="tag">Week 2</span></div>
+        <div class="phase-body"><strong>Work:</strong> wireframes, responsive page layouts, design tokens, typography, component library and clickable prototype.<br><strong>Deliverables:</strong> approved desktop/mobile homepage, menu, cart, checkout, reservation and admin wireframes; visual direction and content plan.<br><strong>Exit gate:</strong> owner approves key screens before detailed implementation.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-head"><span>Phase 2 — Repository, foundation and database</span><span class="tag">Weeks 2–3</span></div>
+        <div class="phase-body"><strong>Work:</strong> initialize Next.js/TypeScript, linting, formatting, environment configuration, database schema, migrations, authentication and role-based access.<br><strong>Deliverables:</strong> working development/staging environments, database migrations, protected admin shell and CI checks.<br><strong>Exit gate:</strong> schema and permissions reviewed; no secrets committed to source control.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-head"><span>Phase 3 — Core public website and 3D integration</span><span class="tag">Weeks 3–5</span></div>
+        <div class="phase-body"><strong>Work:</strong> homepage, story, menu, location, responsive components; optimize downloaded assets; implement hero 3D scene, product scene and optional interior viewer; add loading/fallback/reduced-motion states.<br><strong>Deliverables:</strong> navigable brand website, CMS/database-driven menu and 3D scenes integrated on staging.<br><strong>Exit gate:</strong> mobile performance is acceptable; core content remains accessible if WebGL fails.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-head"><span>Phase 4 — Commerce and reservation backend</span><span class="tag">Weeks 5–7</span></div>
+        <div class="phase-body"><strong>Work:</strong> product options, cart validation, pricing, order creation, fulfilment rules, payment gateway sandbox, signed webhook processing, reservation capacity and notification hooks.<br><strong>Deliverables:</strong> end-to-end test ordering and reservation flows in staging.<br><strong>Exit gate:</strong> server is the source of truth for totals and payment state; duplicate webhook events are safe.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-head"><span>Phase 5 — Owner dashboard and operations</span><span class="tag">Weeks 7–8</span></div>
+        <div class="phase-body"><strong>Work:</strong> product/category management, stock/availability toggles, order queue, order status updates, reservation management, delivery configuration and basic sales summaries.<br><strong>Deliverables:</strong> owner can operate the MVP without editing code or database rows manually.<br><strong>Exit gate:</strong> staff role permissions and audit-sensitive actions are verified.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-head"><span>Phase 6 — QA, content and owner acceptance</span><span class="tag">Weeks 8–10</span></div>
+        <div class="phase-body"><strong>Work:</strong> functional, responsive, accessibility, security, performance and payment tests; load real content; train owner/staff; fix critical defects.<br><strong>Deliverables:</strong> test report, owner sign-off, support runbook and production release checklist.<br><strong>Exit gate:</strong> no open critical/high-severity defects; payment and order reconciliation tested.</div>
+      </div>
+      <div class="phase">
+        <div class="phase-head"><span>Phase 7 — Production launch and stabilization</span><span class="tag">Weeks 10–12</span></div>
+        <div class="phase-body"><strong>Work:</strong> production configuration, domain/SSL, live payment credentials, backups, monitoring, analytics, smoke tests and controlled launch.<br><strong>Deliverables:</strong> live site, admin access handover, credentials ownership plan, backup/restore notes and post-launch support window.<br><strong>Exit gate:</strong> first real order and reservation are monitored end-to-end; rollback plan is available.</div>
+      </div>
+      <h3>Optional Phase 8 — Growth and integrations</h3>
+      <p>After stable launch: loyalty, coupons, customer accounts, inventory/recipe costing, POS integration, automated WhatsApp/SMS, delivery partner integration, gift cards and richer analytics. Prioritize using real customer and owner feedback.</p>
+    </section>
+
+    <section id="data">
+      <h2>8. Initial data model</h2>
+      <p>Use migrations and foreign keys. This is a starting point; finalize columns and constraints with the chosen database.</p>
+      <table>
+        <thead><tr><th>Table</th><th>Representative fields</th><th>Notes</th></tr></thead>
+        <tbody>
+          <tr><td>profiles</td><td>id, name, phone, email, role</td><td>Role must be enforced server-side; do not rely on a client-side role flag.</td></tr>
+          <tr><td>categories</td><td>id, name, slug, sort_order, active</td><td>Menu grouping.</td></tr>
+          <tr><td>products</td><td>id, category_id, name, description, price, image, model_path, active, available</td><td>Store price in integer minor units (paise) rather than floating-point.</td></tr>
+          <tr><td>product_options</td><td>id, product_id, name, option_type, required</td><td>Sizes, milk choice and extras.</td></tr>
+          <tr><td>option_values</td><td>id, option_id, label, price_delta, active</td><td>Server validates option ownership and price delta.</td></tr>
+          <tr><td>orders</td><td>id, customer_id, status, fulfilment_type, totals, address_snapshot, created_at</td><td>Use immutable price/address snapshots for historical orders.</td></tr>
+          <tr><td>order_items</td><td>id, order_id, product_id, product_snapshot, quantity, unit_price, line_total</td><td>Keep product name and price snapshot even if menu changes later.</td></tr>
+          <tr><td>payments</td><td>id, order_id, provider, provider_reference, amount, status, verified_at</td><td>Never store card data; verify with provider server-side.</td></tr>
+          <tr><td>reservations</td><td>id, customer details, guest_count, start_at, end_at, status, notes</td><td>Capacity and time overlap constraints.</td></tr>
+          <tr><td>delivery_zones</td><td>id, name, fee, minimum_order, active</td><td>Define delivery eligibility and fee rules.</td></tr>
+          <tr><td>coupons</td><td>id, code, discount_type, value, start/end, usage_limit, active</td><td>Validate all coupon rules on the server.</td></tr>
+          <tr><td>business_settings</td><td>opening_hours, tax_settings, service_modes, contact, address</td><td>Restrict editing to authorized owner/admin roles.</td></tr>
+          <tr><td>audit_logs</td><td>id, actor_id, action, entity, entity_id, timestamp</td><td>Track important owner actions and status changes.</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <section id="logic">
+      <h2>9. Business logic and rules to define</h2>
+      <h3>Pricing and cart</h3>
+      <ul>
+        <li>Store currency as INR and money values as integer paise; format for display as ₹.</li>
+        <li>Recalculate prices on the server from current product and option records when creating an order.</li>
+        <li>Define taxes, packaging charges, discounts, delivery fees, minimum order and rounding rules with the owner/accountant.</li>
+        <li>Reject unavailable items and invalid option combinations; do not silently substitute items.</li>
+        <li>Define cart expiry and what happens if prices or availability change before checkout.</li>
+      </ul>
+      <h3>Order states</h3>
+      <p>Suggested state model: <code>pending_payment → paid → accepted → preparing → ready → completed</code>. Additional terminal states may include <code>payment_failed</code>, <code>cancelled</code> and <code>refunded</code>. Define allowed transitions and who may perform them. Keep payment state separate from kitchen/fulfilment state.</p>
+      <h3>Payment logic</h3>
+      <ol>
+        <li>Create the order and payment intent/order on the server using a validated total.</li>
+        <li>Open the payment provider checkout using only the required public checkout details.</li>
+        <li>Verify the provider signature/server response and webhook signature on the backend.</li>
+        <li>Make webhook processing idempotent using the provider event ID or a unique transaction reference.</li>
+        <li>Only then update the payment record and order state. Never trust the browser's “payment successful” message.</li>
+        <li>Provide reconciliation for delayed, duplicate, failed or disputed payment events.</li>
+      </ol>
+      <h3>Reservation logic</h3>
+      <ul>
+        <li>Set opening hours, booking window, slot duration, buffer time, max party size and seating capacity.</li>
+        <li>Check availability and create the booking within a transaction or equivalent concurrency-safe operation.</li>
+        <li>Prevent double booking; decide whether walk-ins and online bookings share the same capacity pool.</li>
+        <li>Define cancellation cutoff, late arrival policy, deposit (if any) and no-show handling.</li>
+      </ul>
+      <h3>Delivery and operations</h3>
+      <ul>
+        <li>Define serviceable areas, fees, estimated preparation time and order cut-off times.</li>
+        <li>Allow owner to pause online orders, mark products sold out and set holiday hours.</li>
+        <li>Notifications should be retriable and should not block order creation if a messaging provider is temporarily unavailable.</li>
+      </ul>
+    </section>
+
+    <section id="testing">
+      <h2>10. Testing and quality assurance</h2>
+      <table>
+        <thead><tr><th>Test type</th><th>What to verify</th><th>Suggested tool</th></tr></thead>
+        <tbody>
+          <tr><td>Unit tests</td><td>Price calculations, discounts, tax, delivery eligibility, booking slot logic and state transitions.</td><td>Vitest/Jest</td></tr>
+          <tr><td>Integration tests</td><td>Database queries, permissions, order creation, payment webhook and reservation concurrency.</td><td>Vitest + test database</td></tr>
+          <tr><td>End-to-end tests</td><td>Browse → add to cart → checkout test payment → owner accepts → order completes; booking request flow.</td><td>Playwright</td></tr>
+          <tr><td>Visual/responsive</td><td>Mobile/tablet/desktop layouts, navigation, model framing, overlays and checkout.</td><td>Playwright + device emulation</td></tr>
+          <tr><td>Accessibility</td><td>Keyboard use, labels, contrast, focus states, reduced motion and screen reader semantics.</td><td>axe, Lighthouse, manual review</td></tr>
+          <tr><td>Performance</td><td>Core Web Vitals, 3D download size, memory, frame rate and low-end mobile behavior.</td><td>Lighthouse, browser profiler</td></tr>
+          <tr><td>Security</td><td>Authorization, input validation, rate limits, webhook verification, secrets and dependency audit.</td><td>Manual review + dependency scanner</td></tr>
+        </tbody>
+      </table>
+      <h3>Must-pass test scenarios</h3>
+      <ul class="checklist">
+        <li>Customer cannot manipulate price, discount, delivery fee or order status in browser requests.</li>
+        <li>Duplicate payment webhook does not create duplicate paid orders or fulfilment events.</li>
+        <li>Failed payment does not appear as a paid order.</li>
+        <li>Out-of-stock item cannot be ordered even if it was previously added to cart.</li>
+        <li>Two simultaneous reservation requests cannot overbook the same capacity.</li>
+        <li>Unauthorized users cannot access owner pages or admin APIs.</li>
+        <li>3D asset failure, WebGL disabled and reduced-motion preference all have usable fallbacks.</li>
+        <li>Checkout and reservation work on mobile without needing hover or a 3D scene.</li>
+        <li>Owner can pause ordering, change item availability and process a booking.</li>
+        <li>Backup restore procedure has been tested before launch.</li>
+      </ul>
+      <div class="callout"><strong>Release gate:</strong> do not launch with unresolved critical security issues, payment verification defects, order-total defects, booking over-capacity defects or broken mobile checkout.</div>
+    </section>
+
+    <section id="security">
+      <h2>11. Security, privacy and reliability</h2>
+      <ul>
+        <li>Keep database service keys, payment secrets and webhook secrets on the server only; store them in the hosting provider's secret manager.</li>
+        <li>Enable row-level security where supported and test policies for anonymous, customer, staff and owner roles.</li>
+        <li>Validate and sanitize all user inputs server-side; use schema validation at API boundaries.</li>
+        <li>Apply rate limits to login, checkout, reservation and coupon endpoints; add bot protection where needed.</li>
+        <li>Use HTTPS, secure cookies, CSRF protections where applicable and strict authorization checks.</li>
+        <li>Collect only necessary customer information; publish privacy, cancellation, refund and terms policies reviewed for the business's jurisdiction.</li>
+        <li>Set automated backups and document recovery point/recovery time expectations.</li>
+        <li>Log sensitive operations without logging passwords, payment secrets or unnecessary personal data.</li>
+        <li>Provide an operational fallback if payment, database, email or 3D asset delivery is temporarily unavailable.</li>
+      </ul>
+    </section>
+
+    <section id="deploy">
+      <h2>12. Deployment and release plan</h2>
+      <h3>Environments</h3>
+      <table>
+        <thead><tr><th>Environment</th><th>Purpose</th><th>Data and credentials</th></tr></thead>
+        <tbody>
+          <tr><td>Local</td><td>Daily development and local automated tests.</td><td>Local/test database; sandbox payment keys only.</td></tr>
+          <tr><td>Preview / staging</td><td>Owner review, QA, payment sandbox and acceptance tests.</td><td>Separate staging database and sandbox credentials.</td></tr>
+          <tr><td>Production</td><td>Live customer orders and reservations.</td><td>Production database, live provider keys and restricted access.</td></tr>
+        </tbody>
+      </table>
+      <h3>Release sequence</h3>
+      <ol>
+        <li>Create the production project, database and storage bucket with correct region and access policies.</li>
+        <li>Configure environment variables in the hosting dashboard; never commit <code>.env</code> secrets.</li>
+        <li>Run reviewed database migrations and seed only safe public configuration/menu data.</li>
+        <li>Connect the custom domain, DNS and SSL; verify canonical URL and redirects.</li>
+        <li>Configure payment provider production credentials, webhook URL and allowed events; perform provider-approved live verification.</li>
+        <li>Configure email/SMS notifications, sender domain and monitoring.</li>
+        <li>Run production smoke tests: home, menu, test/approved low-value transaction if appropriate, booking, admin sign-in and status update.</li>
+        <li>Launch in a controlled window when café staff are available to monitor incoming orders.</li>
+        <li>Monitor errors, payment events, order queue, database health and customer support for the first 48–72 hours.</li>
+      </ol>
+      <h3>Rollback and recovery</h3>
+      <p>Keep the previous stable deployment available. For a failed release, roll back the application build, disable affected features with feature flags and preserve payment/order records. Database migrations must be backward-compatible where possible; never roll back by deleting live order data. Document who can trigger rollback and how the owner handles orders during an outage.</p>
+    </section>
+
+    <section id="acceptance">
+      <h2>13. Owner handover and launch checklist</h2>
+      <ul class="checklist">
+        <li>Owner approves brand, menu, prices, taxes, opening hours and contact information.</li>
+        <li>All website text, product photos and 3D assets have confirmed commercial usage rights.</li>
+        <li>Owner can sign in, reset access securely and manage staff permissions.</li>
+        <li>Owner can create/edit/hide products and update availability without developer help.</li>
+        <li>Owner can accept, reject and update orders and reservations.</li>
+        <li>Payment settlement, refunds and reconciliation process is understood by the owner.</li>
+        <li>Delivery zones, fees, minimum order and service hours are configured.</li>
+        <li>Privacy, terms, cancellation/refund and allergen information are published as applicable.</li>
+        <li>Domain, SSL, backups, monitoring and analytics are active.</li>
+        <li>Staff have been trained and a support contact/escalation path is documented.</li>
+        <li>Mobile, accessibility, reduced-motion and 3D fallback checks have passed.</li>
+      </ul>
+      <h3>Owner-provided inputs still required</h3>
+      <ul>
+        <li>Exact café name styling, logo source file, brand colours and fonts (if any).</li>
+        <li>Real interior photos/videos, menu items, prices, descriptions and product images.</li>
+        <li>Downloaded 3D asset folder and licensing/source details.</li>
+        <li>Address, map pin, phone, email, social links and opening hours.</li>
+        <li>Pickup/delivery/dine-in service rules, delivery zones and fees.</li>
+        <li>Reservation capacity, time slots, duration, cancellation and confirmation rules.</li>
+        <li>Payment merchant account and business details required by the gateway.</li>
+        <li>Named owner/admin accounts and staff roles.</li>
+      </ul>
+    </section>
+
+    <section id="ide">
+      <h2>14. IDE execution prompt</h2>
+      <p>Paste the following into your coding IDE's AI assistant after opening the project folder and placing your downloaded assets in the repository. Ask it to complete one phase at a time and wait for your review at each exit gate.</p>
+      <pre>You are the lead full-stack engineer for the Santoshcafe website.
+
+Build a premium, dark-luxury, responsive 3D café website with a real commercial backend.
+Use Next.js, TypeScript, React Three Fiber/Three.js, PostgreSQL/Supabase,
+server-side validation, and a payment gateway integration suitable for India.
+
+IMPORTANT WORKING RULES
+1. Inspect the existing repository and downloaded 3D assets before changing files.
+2. Do not invent asset filenames. Produce an asset inventory and map real files
+   to the intended sections. Identify unsupported formats and licensing questions.
+3. Do not generate fake business data as if it were real. Use clearly labelled
+   seed/demo data until the owner supplies the actual menu and prices.
+4. Implement in phases. At the end of each phase, run tests, summarize changed
+   files, list unresolved questions and wait for approval before moving on.
+5. Keep all secrets server-side. Never expose service-role keys or payment secrets.
+6. The server is authoritative for prices, discounts, tax, delivery fees,
+   reservation capacity, payment status and order state.
+7. Essential content and commerce flows must work without WebGL. Provide
+   responsive 2D fallbacks, loading states and reduced-motion support.
+8. Keep admin routes and APIs protected with server-side role checks.
+9. Use database migrations, typed validation schemas, error handling and tests.
+10. Do not claim payment success from a client callback. Verify signatures and
+    signed webhooks on the server, and make webhook processing idempotent.
+
+FIRST TASK — DISCOVERY ONLY
+- Inspect the repository, package manager and existing code.
+- Inventory all 3D models, textures, images and fonts.
+- Report formats, sizes, dependencies, likely performance risks and licensing
+  information that can be established from local files.
+- Recommend an asset-to-section map for hero cup, coffee machine, interior,
+  product models and logo.
+- Produce a proposed folder structure, architecture diagram in text, questions
+  for the owner and a phase-by-phase task list.
+- Do not begin implementation until the discovery report is reviewed.
+
+THEN IMPLEMENT IN THIS ORDER
+Phase 0: requirements, asset inventory and acceptance criteria.
+Phase 1: responsive wireframes, visual tokens and component system.
+Phase 2: app foundation, database schema/migrations, auth and permissions.
+Phase 3: public pages, menu data and optimized 3D scenes with fallbacks.
+Phase 4: cart, server-side pricing, orders, payment sandbox/webhooks,
+          reservation availability and notifications.
+Phase 5: owner dashboard, menu CRUD, order queue, reservations and reports.
+Phase 6: unit/integration/E2E/accessibility/security/performance testing.
+Phase 7: staging acceptance, production deployment, monitoring and handover.
+
+For every phase, provide:
+- goals and implementation tasks;
+- files/modules to create or modify;
+- database/API changes, if any;
+- tests and exact commands run;
+- screenshots or a concise visual review where possible;
+- known limitations and owner decisions required;
+- a clear pass/fail exit checklist.
+
+Do not skip tests or silently replace a real integration with a mock.
+Use sandbox/test credentials until production onboarding is complete.
+Start with the discovery report only.</pre>
+      <div class="callout success"><strong>Best way to use this:</strong> first let the IDE inspect the downloaded models and report what it found. Then approve the asset map and begin Phase 1. Avoid asking the IDE to build the entire application in one giant prompt; phased implementation is easier to test, debug and hand over.</div>
+    </section>
+  </main>
+</div>
+<footer>Santoshcafe · 3D Commercial Website Implementation Blueprint · Planning document, not a substitute for payment-provider, legal or security review.</footer>
+</body>
+</html>
